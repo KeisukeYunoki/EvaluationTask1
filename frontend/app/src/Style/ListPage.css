@@ -1,0 +1,8 @@
+td, th {
+   border: 1px solid #ddd;
+   padding: 8px;
+ }
+
+.selected {
+  background-color: #b3d7ff;
+}
