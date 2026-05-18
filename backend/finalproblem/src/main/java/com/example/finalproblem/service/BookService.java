@@ -1,7 +1,7 @@
 package com.example.finalproblem.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
@@ -31,6 +31,7 @@ public class BookService {
         book.setBookKana(request.getBookKana());
         book.setPrice(request.getPrice());
         book.setIssueDate(request.getIssueDate());
+        book.setUpdatedAt(LocalDateTime.now());
 
         bookRepository.save(book);
     }

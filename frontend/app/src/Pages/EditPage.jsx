@@ -1,15 +1,29 @@
 import React, { useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import '../Style/EditPage.css'
 
 function EditPage() {
     const location = useLocation();
-    const { janCode, isbnCode, bookNm, bookKana, price, issueDate, createdAt } = location.state || {};
-    const [updatedAt, setUpdatedAt] = useState()
+    const navigate = useNavigate();
+    const addData = location.state || {};
+    const [isbnCode, setIsbnCode] = useState(addData.isbnCode || '');
+    const [bookNm, setBookNm] = useState(addData.bookNm || '');
+    const [bookKana, setBookKana] = useState(addData.bookKana || '');
+    const [price, setPrice] = useState(addData.price || '');
+    const [issueDate, setIssueDate] = useState(addData.issueDate || '');
+    const janCode = addData.janCode;
+    const createdAt = addData.createdAt;
+
+    const [updatedAt, setUpdatedAt] = useState();
+    const URL = `http://localhost:8080/api/book/update`
+
 
     const handleRegister = async (e) => {
-        await fetchJson("", {
-            method: "POST",
+        const res = await fetch(URL, {
+            method: "PUT",
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify({
                 janCode,
                 isbnCode,
@@ -18,8 +32,9 @@ function EditPage() {
                 price,
                 issueDate,
                 createdAt
-            })
+            }),
         });
+        navigate("/")
     }
 
   return (
@@ -35,7 +50,8 @@ function EditPage() {
                     >
                         <input
                             name='myInput'
-                            defaultValue={isbnCode}
+                            value={isbnCode}
+                            onChange={(e) => setIsbnCode(e.target.value)}
                             className='custom-input'
                         />
                 </label> 
@@ -46,7 +62,8 @@ function EditPage() {
                     >
                         <input
                             name='myInput'
-                            defaultValue={bookNm}
+                            value={bookNm}
+                            onChange={(e) => setBookNm(e.target.value)}
                             className='custom-input'
                         />
                 </label> 
@@ -57,7 +74,8 @@ function EditPage() {
                     >
                         <input
                             name='myInput'
-                            defaultValue={bookKana}
+                            value={bookKana}
+                            onChange={(e) => setBookKana(e.target.value)}
                             className='custom-input'
                         />
                 </label> 
@@ -68,7 +86,8 @@ function EditPage() {
                     >
                         <input
                             name='myInput'
-                            defaultValue={price}
+                            value={price}
+                            onChange={(e) => setPrice(e.target.value)}
                             className='custom-input'
                         />
                 </label>                               
@@ -79,24 +98,19 @@ function EditPage() {
                     >
                         <input
                             name='myInput'
-                            defaultValue={issueDate}
+                            type='date'
+                            value={issueDate}
+                            onChange={(e) => setIssueDate(e.target.value)}
                             className='custom-input'
                         />
                 </label> 
             </div>   
             <div className='item'>
                 <div>登録日時</div> 
-                <label 
-                    >
-                        <input
-                            name='myInput'
-                            defaultValue={createdAt}
-                            className='custom-input'
-                        />
-                </label> 
+                <div>{createdAt}</div>
             </div>
         </div>
-        <button>
+        <button onClick={handleRegister}>
             登録
         </button>
     </div>

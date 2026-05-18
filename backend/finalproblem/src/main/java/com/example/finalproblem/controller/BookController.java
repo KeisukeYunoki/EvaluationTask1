@@ -4,18 +4,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.finalproblem.dto.BookDto;
-import com.example.finalproblem.entity.Book;
 import com.example.finalproblem.service.BookService;
 
 import java.util.List;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
 
 
@@ -35,17 +31,9 @@ public class BookController {
         return bookService.getBookList();
     }
 
-    @PutMapping("path/{id}")
-    public String putBook(@RequestBody BookDto request) {
-        boolean result = bookService.update(request);
-
-        String str = "";
-
-        if (result == true) {
-            
-        }
-        
-        return ResponseEntity.ok();
+    @PutMapping("/update")
+    public void updateBook(@RequestBody BookDto request){
+        bookService.update(request);
     }
     
     
